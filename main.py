@@ -24,6 +24,19 @@ ENTRY = (
 
 
 def main(argv):
+    # Self-check gate: validate the entry line before writing it.
+    if not ENTRY or not ENTRY.strip():
+        print("error: entry line is blank", file=sys.stderr)
+        return 1
+    if "\n" in ENTRY or "\r" in ENTRY:
+        print("error: entry line must be a single line", file=sys.stderr)
+        return 1
+    if not 1 <= len(ENTRY) <= 160:
+        print(
+            f"error: entry line must be 1-160 characters, got {len(ENTRY)}",
+            file=sys.stderr,
+        )
+        return 1
     if len(argv) > 1:
         out_dir = argv[1]
     else:
